@@ -1,0 +1,3 @@
+#Init command
+graph init --contract-name AlkemiEarnOpenRinkeby --index-events --product subgraph-studio \
+--from-contract 0xE6A282CB974e8F86bf67198d65e9C1Da2D23b40d --network rinkeby \

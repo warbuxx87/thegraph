@@ -1,0 +1,60 @@
+specVersion: 0.0.2
+schema:
+  file: ./schema.graphql
+dataSources:
+  - kind: ethereum/contract
+    name: AlkemiEarnOpenRinkeby
+    network: rinkeby
+    source:
+      address: "0xE6A282CB974e8F86bf67198d65e9C1Da2D23b40d"
+      abi: AlkemiEarnOpenRinkeby
+      startBlock: 9263840
+    mapping:
+      kind: ethereum/events
+      apiVersion: 0.0.5
+      language: wasm/assemblyscript
+      entities:
+        - SupplyReceived
+        - SupplyOrgFeeAsAdmin
+        - SupplyWithdrawn
+        - BorrowTaken
+        - BorrowRepaid
+        - BorrowLiquidated
+        - NewAdmin
+        - SupportedMarket
+        - NewRiskParameters
+        - NewOriginationFee
+        - SetMarketInterestRateModel
+        - EquityWithdrawn
+        - Failure
+      abis:
+        - name: AlkemiEarnOpenRinkeby
+          file: ./abis/AlkemiEarnOpenRinkeby.json
+      eventHandlers:
+        - event: SupplyReceived(address,address,uint256,uint256,uint256)
+          handler: handleSupplyReceived
+        - event: SupplyOrgFeeAsAdmin(address,address,uint256,uint256,uint256)
+          handler: handleSupplyOrgFeeAsAdmin
+        - event: SupplyWithdrawn(address,address,uint256,uint256,uint256)
+          handler: handleSupplyWithdrawn
+        - event: BorrowTaken(address,address,uint256,uint256,uint256,uint256)
+          handler: handleBorrowTaken
+        - event: BorrowRepaid(address,address,uint256,uint256,uint256)
+          handler: handleBorrowRepaid
+        - event: BorrowLiquidated(address,address,uint256,uint256,address,address,uint256)
+          handler: handleBorrowLiquidated
+        - event: NewAdmin(address,address)
+          handler: handleNewAdmin
+        - event: SupportedMarket(address,address)
+          handler: handleSupportedMarket
+        - event: NewRiskParameters(uint256,uint256,uint256,uint256)
+          handler: handleNewRiskParameters
+        - event: NewOriginationFee(uint256,uint256)
+          handler: handleNewOriginationFee
+        - event: SetMarketInterestRateModel(address,address)
+          handler: handleSetMarketInterestRateModel
+        - event: EquityWithdrawn(address,uint256,uint256,address)
+          handler: handleEquityWithdrawn
+        - event: Failure(uint256,uint256,uint256)
+          handler: handleFailure
+      file: ./src/mapping.ts

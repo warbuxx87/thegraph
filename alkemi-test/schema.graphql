@@ -1,0 +1,131 @@
+type SupplyReceived @entity {
+  id: ID!
+  account: Bytes! # address
+  asset: Bytes! # address
+  amount: BigInt! # uint256
+  startingBalance: BigInt! # uint256
+  newBalance: BigInt! # uint256
+  blockTimestamp: BigInt! # uint256
+  symbol: String!
+  amountDecimal: BigDecimal!
+  price: BigInt!
+  currentPrice: BigInt!
+  priceETHDecimal: BigDecimal!
+  amountETH: BigDecimal!
+}
+
+type SupplyOrgFeeAsAdmin @entity {
+  id: ID!
+  account: Bytes! # address
+  asset: Bytes! # address
+  amount: BigInt! # uint256
+  startingBalance: BigInt! # uint256
+  newBalance: BigInt! # uint256
+}
+
+type SupplyWithdrawn @entity {
+  id: ID!
+  account: Bytes! # address
+  asset: Bytes! # address
+  amount: BigInt! # uint256
+  startingBalance: BigInt! # uint256
+  newBalance: BigInt! # uint256
+  blockTimestamp: BigInt! # uint256
+  symbol: String!
+  amountDecimal: BigDecimal!
+  price: BigInt!
+  currentPrice: BigInt!
+  priceETHDecimal: BigDecimal!
+  amountETH: BigDecimal!
+}
+
+type BorrowTaken @entity {
+  id: ID!
+  account: Bytes! # address
+  asset: Bytes! # address
+  amount: BigInt! # uint256
+  startingBalance: BigInt! # uint256
+  borrowAmountWithFee: BigInt! # uint256
+  newBalance: BigInt! # uint256
+  blockTimestamp: BigInt! # uint256
+  symbol: String!
+  amountDecimal: BigDecimal!
+  price: BigInt!
+  currentPrice: BigInt!
+  priceETHDecimal: BigDecimal!
+  amountETH: BigDecimal!
+}
+
+type BorrowRepaid @entity {
+  id: ID!
+  account: Bytes! # address
+  asset: Bytes! # address
+  amount: BigInt! # uint256
+  startingBalance: BigInt! # uint256
+  newBalance: BigInt! # uint256
+  blockTimestamp: BigInt! # uint256
+  symbol: String!
+  amountDecimal: BigDecimal!
+  price: BigInt!
+  currentPrice: BigInt!
+  priceETHDecimal: BigDecimal!
+  amountETH: BigDecimal!
+}
+
+type BorrowLiquidated @entity {
+  id: ID!
+  targetAccount: Bytes! # address
+  assetBorrow: Bytes! # address
+  borrowBalanceAccumulated: BigInt! # uint256
+  amountRepaid: BigInt! # uint256
+  liquidator: Bytes! # address
+  assetCollateral: Bytes! # address
+  amountSeized: BigInt! # uint256
+}
+
+type NewAdmin @entity {
+  id: ID!
+  oldAdmin: Bytes! # address
+  newAdmin: Bytes! # address
+}
+
+type SupportedMarket @entity {
+  id: ID!
+  asset: Bytes! # address
+  interestRateModel: Bytes! # address
+}
+
+type NewRiskParameters @entity {
+  id: ID!
+  oldCollateralRatioMantissa: BigInt! # uint256
+  newCollateralRatioMantissa: BigInt! # uint256
+  oldLiquidationDiscountMantissa: BigInt! # uint256
+  newLiquidationDiscountMantissa: BigInt! # uint256
+}
+
+type NewOriginationFee @entity {
+  id: ID!
+  oldOriginationFeeMantissa: BigInt! # uint256
+  newOriginationFeeMantissa: BigInt! # uint256
+}
+
+type SetMarketInterestRateModel @entity {
+  id: ID!
+  asset: Bytes! # address
+  interestRateModel: Bytes! # address
+}
+
+type EquityWithdrawn @entity {
+  id: ID!
+  asset: Bytes! # address
+  equityAvailableBefore: BigInt! # uint256
+  amount: BigInt! # uint256
+  owner: Bytes! # address
+}
+
+type Failure @entity {
+  id: ID!
+  error: BigInt! # uint256
+  info: BigInt! # uint256
+  detail: BigInt! # uint256
+}

@@ -1,0 +1,20 @@
+{
+  "name": "alkemi-test",
+  "license": "UNLICENSED",
+  "scripts": {
+    "codegen": "graph codegen",
+    "build": "graph build",
+    "deploy": "graph deploy --node https://api.studio.thegraph.com/deploy/ alkemi-test",
+    "create-local": "graph create --node http://localhost:8020/ alkemi-test",
+    "remove-local": "graph remove --node http://localhost:8020/ alkemi-test",
+    "deploy-local": "graph deploy --node http://localhost:8020/ --ipfs http://localhost:5001 alkemi-test"
+  },
+  "dependencies": {
+    "@graphprotocol/graph-cli": "0.23.2"
+  },
+  "devDependencies": {
+    "@graphprotocol/graph-ts": "0.23.1",
+    "@types/node": "16.11.7",
+    "moment": "2.29.1"
+  }
+}
